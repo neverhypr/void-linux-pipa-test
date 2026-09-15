@@ -1,15 +1,15 @@
 # Template file for 'linux6.18-pipa'
 pkgname=linux-strawberry
-version=7.1.2
+version=7.1.7-Stable
 revision=1
 short_desc="Linux kernel and modules (${version%.*} series for Xiaomi Pad 6)"
 maintainer="Koopa Troopa <neverhypr@proton.me>"
 license="GPL-2.0-only"
 homepage="https://www.kernel.org"
-branch="pipa/7.1.2"
-distfiles="https://github.com/rmuxnet/linux/archive/refs/heads/${branch}.tar.gz"
+branch="pipa/7.1.7-Stable"
+distfiles="https://github.com/rmuxnet/linux-7.xx/archive/refs/heads/${branch}.tar.gz"
 
-checksum="b1f9d407032eebad11d8298b56a5a5371ae62cb0463e5e7b8e03ab1f04e9f796"
+checksum="d3d435c6932f8cd721c1b4cbbeb52cced1d5acbbee3aeaded9e3a45e84b642b3"
 python_version=3
 
 archs="aarch64*"
