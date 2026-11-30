@@ -29,7 +29,7 @@ jobs:
       - name: Install host dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y android-sdk-libsparse-utils qemu-user-static
+          sudo apt-get install -y android-sdk-libsparse-utils qemu-user-binfmt
 
       - name: Build packages
         run: bash ./build_packages.sh
