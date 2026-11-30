@@ -1,4 +1,21 @@
-- name: git-bash
-  # You may pin to the exact commit or the version.
-  # uses: pkg-src/github-action-git-bash@d7e3f57b86fcf5d919a5ba685d459583735b7611
-  uses: pkg-src/github-action-git-bash@v1.1
+name: Run All Root Shell Scripts
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  run-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run all root .sh files
+        run: |
+          for file in ./*.sh; do
+            if [ -f "$file" ]; then
+              echo "Running $file..."
+              bash "$file"
+            fi
+          done
