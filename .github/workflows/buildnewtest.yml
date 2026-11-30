@@ -56,12 +56,16 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: void-gnome_${{ env.CURRENT_DATE }}
-          path: out/void_gnome.img
+          path: |
+            out/boot.img
+            out/void_gnome.img
           retention-days: 90
 
       - name: Upload KDE image
         uses: actions/upload-artifact@v7.0.2
         with:
           name: void-kde_${{ env.CURRENT_DATE }}
-          path: out/void_kde.img
+          path: |
+            out/boot.img
+            out/void_kde.img
           retention-days: 90
