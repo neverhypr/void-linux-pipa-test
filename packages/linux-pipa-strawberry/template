@@ -1,5 +1,5 @@
-# Template file for 'linux7.4-pipa-strawberry'
-pkgname=linux-strawberry
+# Template file for 'linux-pipa-strawberry'
+pkgname=linux-pipa-strawberry
 version=7.4-rc3
 revision=1
 short_desc="Linux kernel and modules (${version%.*} series for Xiaomi Pad 6)"
