@@ -7,7 +7,7 @@ maintainer="Navi <neverhypr@proton.me>"
 license="GPL-2.0-only"
 homepage="https://www.kernel.org"
 branch="pipa/7.1"
-distfiles="distfiles="https://github.com/aymanrgab/linux/archive/refs/heads/${branch}.tar.gz"
+distfiles="https://github.com/aymanrgab/linux/archive/refs/heads/${branch}.tar.gz"
 wrksrc="linux-pipa-7.1"
 
 checksum="250cdc753eec919b8966d4d02caa7169a081b050014ad02a02298330baec2213"
