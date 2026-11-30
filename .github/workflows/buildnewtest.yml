@@ -35,13 +35,13 @@ jobs:
         run: bash ./build_packages.sh
 
       - name: Build TTY rootfs
-        run: bash ./build_rootfs_base.sh
+        run: sudo bash ./build_rootfs_base.sh
 
       - name: Build KDE Plasma rootfs
-        run: bash ./build_rootfs_kde.sh
+        run: sudo bash ./build_rootfs_kde.sh
 
       - name: Build GNOME rootfs
-        run: bash ./build_rootfs_gnome.sh
+        run: sudo bash ./build_rootfs_gnome.sh
 
       - name: Upload base image
         uses: actions/upload-artifact@v7.0.2
