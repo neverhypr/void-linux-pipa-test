@@ -7,10 +7,10 @@ on:
   - cron: '0 0 * * 5' # Every Friday
 
 env:
-  ROOTFS_URI: "https://voidlinux.org"
-  QEMU_URI: "https://github.com"
-  XBPS_URI: "https://voidlinux.org"
-  REPO: "https://voidlinux.org"
+  ROOTFS_URI: "https://repo-fi.voidlinux.org/live/current/void-aarch64-ROOTFS-20250202.tar.xz"
+  QEMU_URI: "wget https://github.com/multiarch/qemu-user-static/releases/download/v7.2.0-1/qemu-aarch64-static"
+  XBPS_URI: "https://repo-fi.voidlinux.org/static/xbps-static-latest.x86_64-musl.tar.xz"
+  REPO: "https://repo-fi.voidlinux.org/voidlinux/current/aarch64"
   PACKAGES: "pipa-metapkg pipa-bt-quirk qbootctl"
   PACKAGES_BUILD: "pipa-metapkg pipa-bt-quirk pipa-sensors qbootctl"
   WORKDIR: "workdir"
@@ -26,28 +26,37 @@ jobs:
       - name: Set current date
         run: echo "CURRENT_DATE=$(date +%Y-%m-%d)" >> $GITHUB_ENV
 
-      - name: Run build.sh
-        run: bash ./build.sh
+      - name: Build packages
+        run: bash ./build_packages.sh
 
-      - name: Upload base image artifacts
-        uses: actions/upload-artifact@v4
+      - name: Build TTY rootfs
+        run: bash ./build_rootfs_base.sh
+
+      - name: Build KDE Plasma rootfs
+        run: bash ./build_rootfs_kde.shsh
+
+      - name: Build GNOME rootfs
+        run: bash ./build_rootfs_gnome.sh
+
+      - name: Upload base image
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: void-base_${{ env.CURRENT_DATE }}
           path: |
             out/boot.img
             out/void_base.img
-          retention-days: 7
+          retention-days: 90
 
       - name: Upload GNOME image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: void-gnome_${{ env.CURRENT_DATE }}
           path: out/void_gnome.img
-          retention-days: 7
+          retention-days: 90
 
       - name: Upload KDE image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: void-kde_${{ env.CURRENT_DATE }}
           path: out/void_kde.img
-          retention-days: 7
+          retention-days: 90
