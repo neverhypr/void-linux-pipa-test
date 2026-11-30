@@ -43,29 +43,30 @@ jobs:
       - name: Build GNOME rootfs
         run: sudo bash ./build_rootfs_gnome.sh
 
+      - name: Upload boot image
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: void-boot_${{ env.CURRENT_DATE }}
+          path: out/boot.img
+          retention-days: 90
+
       - name: Upload base image
         uses: actions/upload-artifact@v7.0.2
         with:
           name: void-base_${{ env.CURRENT_DATE }}
-          path: |
-            out/boot.img
-            out/void_base.img
+          path: out/void_base.img
           retention-days: 90
 
       - name: Upload GNOME image
         uses: actions/upload-artifact@v7.0.2
         with:
           name: void-gnome_${{ env.CURRENT_DATE }}
-          path: |
-            out/boot.img
-            out/void_gnome.img
+          path: out/void_gnome.img
           retention-days: 90
 
       - name: Upload KDE image
         uses: actions/upload-artifact@v7.0.2
         with:
           name: void-kde_${{ env.CURRENT_DATE }}
-          path: |
-            out/boot.img
-            out/void_kde.img
+          path: out/void_kde.img
           retention-days: 90
