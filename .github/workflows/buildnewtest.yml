@@ -33,7 +33,7 @@ jobs:
         run: bash ./build_rootfs_base.sh
 
       - name: Build KDE Plasma rootfs
-        run: bash ./build_rootfs_kde.shsh
+        run: bash ./build_rootfs_kde.sh
 
       - name: Build GNOME rootfs
         run: bash ./build_rootfs_gnome.sh
