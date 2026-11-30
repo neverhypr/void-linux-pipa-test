@@ -1,18 +1,53 @@
-name: Build
+name: Void Linux for Xiaomi Pad 6 (pipa)
 
 on:
   push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
-  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+  workflow_dispatch:
+  schedule:
+  - cron: '0 0 * * 5' # Every Friday
+
+env:
+  ROOTFS_URI: "https://voidlinux.org"
+  QEMU_URI: "https://github.com"
+  XBPS_URI: "https://voidlinux.org"
+  REPO: "https://voidlinux.org"
+  PACKAGES: "pipa-metapkg pipa-bt-quirk qbootctl"
+  PACKAGES_BUILD: "pipa-metapkg pipa-bt-quirk pipa-sensors qbootctl"
+  WORKDIR: "workdir"
+  OUTDIR: "out"
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set current date
+        run: echo "CURRENT_DATE=$(date +%Y-%m-%d)" >> $GITHUB_ENV
 
       - name: Run build.sh
         run: bash ./build.sh
+
+      - name: Upload base image artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: void-base_${{ env.CURRENT_DATE }}
+          path: |
+            out/boot.img
+            out/void_base.img
+          retention-days: 7
+
+      - name: Upload GNOME image
+        uses: actions/upload-artifact@v4
+        with:
+          name: void-gnome_${{ env.CURRENT_DATE }}
+          path: out/void_gnome.img
+          retention-days: 7
+
+      - name: Upload KDE image
+        uses: actions/upload-artifact@v4
+        with:
+          name: void-kde_${{ env.CURRENT_DATE }}
+          path: out/void_kde.img
+          retention-days: 7
