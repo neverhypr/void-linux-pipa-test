@@ -26,6 +26,11 @@ jobs:
       - name: Set current date
         run: echo "CURRENT_DATE=$(date +%Y-%m-%d)" >> $GITHUB_ENV
 
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-libsparse-utils qemu-user-static
+
       - name: Build packages
         run: bash ./build_packages.sh
 
